@@ -35,7 +35,7 @@ window.Receptionist.registerAction('prepareGuests', message => {
 })
 ```
 
-Le premier callback prépare une proposition sans effet de bord. Seul un clic sur Confirmer lance `run`. Réservez ce mécanisme aux opérations locales réversibles. Aucune soumission, authentification ou opération financière implicite. Vérifiez les autorisations et paramètres de toute opération métier sur votre propre serveur.
+Le premier callback prépare une proposition sans effet de bord. Il peut aussi retourner `{clarify: "Combien de voyageurs ?"}` pour demander une précision. Chaque nouveau message passe par l’API avant tout rappel. Seul un clic sur Confirmer lance `run`. Réservez ce mécanisme aux opérations locales réversibles. Aucune soumission, authentification ou opération financière implicite. Vérifiez les autorisations et paramètres de toute opération métier sur votre propre serveur.
 
 ### WordPress
 

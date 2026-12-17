@@ -1,5 +1,6 @@
 import css from "./widget.css";
-type Command = { label: string; run: () => void | Promise<void> };
+type Command =
+  { label: string; run: () => void | Promise<void> } | { clarify: string };
 type Reply = { answer: string; target?: string; action?: string; en?: boolean };
 type Config = {
   name: string;
@@ -226,31 +227,50 @@ async function start() {
     try {
       const reply: Reply = await api("ask", { message: q, previous });
       previous = q;
-      pending.remove();
       lang = reply.en ? "en-US" : "fr-FR";
-      message(reply.answer);
-      if (!panel.classList.contains("chat")) return;
+      pending.textContent = reply.answer;
+      if (!panel.classList.contains("chat")) {
+        suggestions();
+        return;
+      }
       const cmd = reply.action && actions.get(reply.action)?.(q);
+      if (cmd && "clarify" in cmd) {
+        pending.textContent = cmd.clarify;
+        speak(cmd.clarify);
+        return;
+      }
+      if (reply.action && !cmd) {
+        pending.textContent = reply.en
+          ? "This action is unavailable. Please use the form."
+          : "Cette action est indisponible. Utilisez le formulaire.";
+        suggestions();
+        speak(pending.textContent);
+        return;
+      }
       if (cmd) {
         message(cmd.label);
-        choice("Confirmer", async () => {
+        choice(reply.en ? "Confirm" : "Confirmer", async () => {
           choices.replaceChildren();
           try {
             await cmd.run();
-            message("C’est prêt. Vous pouvez encore modifier les champs.");
+            message(
+              reply.en
+                ? "Ready. You can still edit the form."
+                : "C’est prêt. Vous pouvez encore modifier les champs.",
+            );
             minimize();
           } catch {
             message("Action indisponible.");
           }
           suggestions();
         });
-        choice("Annuler", () => {
-          message("Action annulée.");
+        choice(reply.en ? "Cancel" : "Annuler", () => {
+          message(reply.en ? "Cancelled." : "Action annulée.");
           suggestions();
         });
       } else if (reply.target) guide(reply.target, reply.answer);
       else suggestions();
-      speak(reply.answer);
+      speak(cmd ? cmd.label : reply.answer);
     } catch (error) {
       pending.textContent = String(error).includes("429")
         ? "Trop de demandes. Réessayez dans une minute."
