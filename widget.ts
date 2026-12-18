@@ -75,7 +75,7 @@ async function start() {
  <div class="log" role="log" aria-live="polite"></div><div class="choices"></div>
  <form><input aria-label="Votre question" maxlength="500" placeholder="Écrivez votre message…" required autocomplete="off">
  <button class="mic" type="button" aria-label="Dicter un message" title="Dicter un message">${ICONS.microphone}</button>
- <button class="send" aria-label="Envoyer" hidden>${ICONS["arrow-up"]}</button></form></div></section>
+ <button class="send" type="button" aria-label="Envoyer" hidden>${ICONS["arrow-up"]}</button></form></div></section>
  <div hidden class="halo"></div><div class="prompt" role="status" hidden><img alt=""><span></span><button class="ok" hidden></button><button class="exit" aria-label="Arrêter le guidage">${ICONS.x}</button></div>`;
   root.querySelectorAll("img").forEach((img) => (img.src = avatar));
   const panel = get(".shell"),
@@ -514,7 +514,11 @@ async function start() {
       log.scrollTop = log.scrollHeight;
     }
   }
-  get("form").onsubmit = (e) => {
+  // Sandboxed embeds can accept input without the allow-forms permission.
+  get("form").onsubmit = (e) => e.preventDefault();
+  send.onclick = () => ask(input.value);
+  input.onkeydown = (e) => {
+    if (e.key !== "Enter" || e.isComposing) return;
     e.preventDefault();
     ask(input.value);
   };
