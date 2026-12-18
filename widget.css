@@ -7,6 +7,19 @@
   color: #191933;
   --accent: #6046ea;
 }
+.prompt.picking {
+  bottom: 20px;
+  top: auto;
+}
+.picking button {
+  color: var(--accent);
+  font-weight: bold;
+  padding: 10px;
+}
+.halo.picking {
+  box-shadow: 0 0 0 5px #8069ff36;
+  background: #6645f51a;
+}
 * {
   box-sizing: border-box;
 }
@@ -72,6 +85,25 @@ svg {
   border: none;
   justify-content: space-between;
 }
+.shell.solo:not(.inline) {
+  inset: 85px 10px 10px;
+  width: min(560px, calc(100vw - 20px));
+  margin: auto;
+  box-shadow: none;
+  padding: 14px;
+  max-height: calc(100dvh - 95px);
+}
+.solo .foot {
+  flex: 1;
+}
+.solo .log {
+  flex: 1;
+  max-height: none;
+  min-height: 44px;
+}
+.shell.solo .choices {
+  max-height: 95px;
+}
 .top,
 .identity,
 form,
@@ -86,6 +118,32 @@ form,
 .top {
   justify-content: space-between;
   gap: 8px;
+}
+select {
+  font: 600 13px system-ui;
+  color: #222345;
+  background: white;
+  border-radius: 20px;
+  padding: 8px;
+  border: 1px solid #e8e7f2;
+  cursor: pointer;
+}
+.identity span {
+  max-width: 115px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 410px) {
+  .identity span {
+    max-width: 59px;
+  }
+  .top {
+    gap: 4px;
+  }
+  .prompt .ok {
+    padding: 5px;
+  }
 }
 .identity {
   gap: 9px;
@@ -238,6 +296,17 @@ input::placeholder {
   width: fit-content;
   overflow-wrap: anywhere;
   white-space: pre-line;
+}
+.report {
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  color: #625b78;
+  text-decoration: underline;
+}
+.report:disabled {
+  color: #295e4d;
+  text-decoration: none;
 }
 .log .me {
   margin-left: auto;
@@ -396,4 +465,165 @@ input::placeholder {
     animation: none !important;
     transition: none !important;
   }
+}
+.appearance {
+  font-size: 12px;
+  padding: 8px 11px;
+  background: white;
+  border-radius: 20px;
+  color: #433591;
+  border: 1px solid #e8e7f2;
+  font-weight: 650;
+}
+.portrait {
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: #e6dfff;
+}
+.portrait svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.inline > .portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 31px;
+  z-index: -1;
+}
+.portrait .head {
+  transform-origin: 200px 236px;
+  animation: nod 7.5s ease-in-out infinite;
+}
+.portrait .lids {
+  animation: blink 5s infinite;
+  transform-origin: 0 1px;
+}
+.portrait .shut {
+  opacity: 0;
+  animation: shut 5s infinite;
+}
+.portrait .shoulders {
+  transform-origin: 200px 430px;
+  animation: breath 5s ease-in-out infinite;
+}
+.speaking .jaw {
+  animation: articulate var(--tempo, 160ms) ease-in-out infinite alternate;
+}
+.listening .head {
+  animation: none;
+  transform: rotate(5deg);
+}
+.listening .brow {
+  transform: translateY(-3px);
+}
+.portrait .jaw {
+  transform-origin: 0 0;
+}
+.portrait .brow {
+  transition: transform 0.28s;
+}
+@keyframes blink {
+  0%,
+  55%,
+  60%,
+  100% {
+    transform: scaleY(1);
+  }
+  57%,
+  58% {
+    transform: scaleY(0.04);
+  }
+}
+@keyframes shut {
+  0%,
+  55%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  57%,
+  58% {
+    opacity: 1;
+  }
+}
+@keyframes breath {
+  50% {
+    transform: scaleY(1.017);
+  }
+}
+@keyframes nod {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  35% {
+    transform: rotate(1.8deg) translateY(2px);
+  }
+  72% {
+    transform: rotate(0) translateY(-2px);
+  }
+}
+@keyframes articulate {
+  0% {
+    transform: scale(0.94, 0.38);
+  }
+  45% {
+    transform: scale(0.85, 0.95);
+  }
+  100% {
+    transform: scale(0.74, 1.58);
+  }
+}
+@media (max-width: 760px) {
+  .inline > .portrait {
+    border-radius: 23px;
+  }
+  .inline.chat > .portrait {
+    display: none;
+  }
+  .appearance {
+    padding: 7px;
+  }
+  .identity {
+    gap: 6px;
+  }
+  .portrait,
+  .identity img {
+    width: 37px;
+    height: 37px;
+  }
+}
+@media (max-width: 370px) {
+  .identity i {
+    display: none;
+  }
+  .shell:not(.inline) .appearance {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait * {
+    animation: none !important;
+  }
+}
+.report-dialog {
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  background: #fff;
+  color: #152943;
+  border-radius: 12px;
+}
+.report-dialog button {
+  display: block;
+  color: #15408f;
+  font-weight: 600;
+  padding: 6px 0;
 }
